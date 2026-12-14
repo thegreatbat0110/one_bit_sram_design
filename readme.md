@@ -137,17 +137,15 @@ $$t_{\text{read1,90}} = t(\text{DOUT} = 1.62\text{ V}) - t(\mathrm{read}_{\mathr
 
 | Metric | SS | TT | FF | SF | FS | Comment |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Write-0 Delay @ 50% (ns)** | 0.299 | 0.265 | 0.242 | 0.236 | 0.319 | Speeds up SS $\rightarrow$ TT $\rightarrow$ FF; SF best, FS worst (PMOS-dominated) |
-| **Write-0 Delay @ 10% (ns)** | 0.340 | 0.296 | 0.267 | 0.260 | 0.366 | Same ordering as 50%; early edge scales with corner |
+| **Write-0 Delay @ 50% (ns)** | 0.299 | 0.265 | 0.242 | 0.236 | 0.319 | Speeds up SS $\rightarrow$ TT $\rightarrow$ FF; SF best, FS worst  |
+| **Write-0 Delay @ 10% (ns)** | 0.340 | 0.296 | 0.267 | 0.260 | 0.366 | Same ordering as 50%|
 | **Write-1 Delay @ 50% (ns)** | 0.350 | 0.298 | 0.268 | 0.276 | 0.355 | Follows speed; more NMOS-sensitive than Write-0 |
 | **Write-1 Delay @ 90% (ns)** | 0.431 | 0.354 | 0.340 | 0.581 | 0.402 | FF fastest, SF slowest at 90% point; other corners follow speed trend |
-| **`read_en` $\rightarrow$ DOUT @ 50% (ns)** | 0.243 | 0.170 | 0.129 | 0.160 | 0.194 | SS $\approx 1.9\times$ slower than FF; read path leans on NMOS |
-| **`read_en` $\rightarrow$ DOUT @ 90% (ns)** | 0.273 | 0.191 | 0.145 | 0.183 | 0.216 | Same ordering; sharp output edge in all corners |
+| **`read_en` $\rightarrow$ DOUT @ 50% (ns)** | 0.243 | 0.170 | 0.129 | 0.160 | 0.194 | SS $\approx 1.9\times$ slower than FF |
+| **`read_en` $\rightarrow$ DOUT @ 90% (ns)** | 0.273 | 0.191 | 0.145 | 0.183 | 0.216 | Same ordering|
 | **Latch Resolution 0/1 (ns)** | 0.157 / 0.178 | 0.118 / 0.135 | 0.095 / 0.109 | 0.094 / 0.107 | 0.158 / 0.180 | SF $\approx$ FF, FS $\approx$ SS; resolving to 1 is $\sim 10\text{--}15\%$ slower than to 0 |
 | **Read Disturb (mV)** | 119.4 | 128.6 | 134.8 | 133.5 | 115.9 | Opposite of speed: FF/SF disturb most (+13% vs SS) |
 | **$\Delta V_{\text{BL}}$ @ Sense Enable (mV)** | 427 | 570 | 718 | 733 | 403 | FF/SF have largest swing ($\sim 1.7\times$ SS); speed vs. stability tradeoff |
-| **Lowest $V(\mathrm{dout}_{\mathrm{b}})$ Read-0 (V)** | 1.704 | 1.699 | 1.697 | 1.671 | 1.721 | Nearly flat ($\sim 2.5\%$ spread); output stays near rail in all corners |
-| **DOUT Glitch Peak Read-0 (mV)** | 0.57 | 0.51 | 0.54 | 0.47 | 0.75 | Sub-mV everywhere, no clear trend; negligible |
 | **Write Energy 0/1 (pJ)** | 0.307 / 0.307 | 0.317 / 0.317 | 0.328 / 0.327 | 0.324 / 0.324 | 0.315 / 0.314 | $\sim 7\%$ rise SS $\rightarrow$ FF; symmetric for 0 and 1 |
 | **Read Energy 0/1 (pJ)** | 0.280 / 0.267 | 0.291 / 0.280 | 0.290 / 0.281 | 0.290 / 0.281 | 0.277 / 0.262 | Weak corner dependence ($\sim 5\%$); Read-0 costs $\sim 4\text{--}6\%$ more than Read-1 |
 
@@ -168,8 +166,6 @@ $$t_{\text{read1,90}} = t(\text{DOUT} = 1.62\text{ V}) - t(\mathrm{read}_{\mathr
 | **Latch Resolution 0/1 (ns)** | 0.176 / 0.199 | 0.129 / 0.147 | 0.103 / 0.119 | 0.102 / 0.117 | 0.175 / 0.199 |
 | **Read Disturb (mV)** | 130.2 | 141.9 | 148.9 | 146.9 | 127.7 |
 | **$\Delta V_{\text{BL}}$ @ Sense Enable (mV)** | 382 | 517 | 654 | 667 | 363 |
-| **Lowest $V(\mathrm{dout}_{\mathrm{b}})$ Read-0 (V)** | 1.709 | 1.703 | 1.702 | 1.676 | 1.724 |
-| **DOUT Glitch Peak Read-0 (mV)** | 1.00 | 0.61 | 0.65 | 0.48 | 1.08 |
 | **Write Energy 0/1 (pJ)** | 0.306 / 0.306 | 0.317 / 0.316 | 0.331 / 0.330 | 0.321 / 0.321 | 0.331 / 0.329 |
 | **Read Energy 0/1 (pJ)** | 0.271 / 0.258 | 0.290 / 0.279 | 0.295 / 0.287 | 0.291 / 0.284 | 0.277 / 0.260 |
 
