@@ -142,7 +142,6 @@ $$t_{\text{read1,90}} = t(\text{DOUT} = 1.62\text{ V}) - t(\mathrm{read}_{\mathr
 | **Write-1 Delay @ 50% (ns)** | 0.350 | 0.298 | 0.268 | 0.276 | 0.355 | Follows speed; more NMOS-sensitive than Write-0 |
 | **Write-1 Delay @ 90% (ns)** | 0.431 | 0.354 | 0.340 | 0.581 | 0.402 | FF fastest, SF slowest at 90% point; other corners follow speed trend |
 | **`read_en` $\rightarrow$ DOUT @ 50% (ns)** | 0.243 | 0.170 | 0.129 | 0.160 | 0.194 | SS $\approx 1.9\times$ slower than FF |
-| **`read_en` $\rightarrow$ DOUT @ 90% (ns)** | 0.273 | 0.191 | 0.145 | 0.183 | 0.216 | Same ordering|
 | **Latch Resolution 0/1 (ns)** | 0.157 / 0.178 | 0.118 / 0.135 | 0.095 / 0.109 | 0.094 / 0.107 | 0.158 / 0.180 | SF $\approx$ FF, FS $\approx$ SS; resolving to 1 is $\sim 10\text{--}15\%$ slower than to 0 |
 | **Read Disturb (mV)** | 119.4 | 128.6 | 134.8 | 133.5 | 115.9 | Opposite of speed: FF/SF disturb most (+13% vs SS) |
 | **$\Delta V_{\text{BL}}$ @ Sense Enable (mV)** | 427 | 570 | 718 | 733 | 403 | FF/SF have largest swing ($\sim 1.7\times$ SS); speed vs. stability tradeoff |
@@ -162,7 +161,6 @@ $$t_{\text{read1,90}} = t(\text{DOUT} = 1.62\text{ V}) - t(\mathrm{read}_{\mathr
 | **Write-1 Delay @ 50% (ns)** | 0.366 | 0.311 | 0.278 | 0.281 | 0.383 |
 | **Write-1 Delay @ 90% (ns)** | 0.449 | 0.367 | 0.335 | 0.536 | 0.430 |
 | **`read_en` $\rightarrow$ DOUT @ 50% (ns)** | 0.254 | 0.176 | 0.136 | 0.164 | 0.205 |
-| **`read_en` $\rightarrow$ DOUT @ 90% (ns)** | 0.286 | 0.198 | 0.153 | 0.189 | 0.228 |
 | **Latch Resolution 0/1 (ns)** | 0.176 / 0.199 | 0.129 / 0.147 | 0.103 / 0.119 | 0.102 / 0.117 | 0.175 / 0.199 |
 | **Read Disturb (mV)** | 130.2 | 141.9 | 148.9 | 146.9 | 127.7 |
 | **$\Delta V_{\text{BL}}$ @ Sense Enable (mV)** | 382 | 517 | 654 | 667 | 363 |
