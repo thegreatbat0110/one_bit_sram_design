@@ -329,23 +329,49 @@ Cold sweeps ($0\text{ }^\circ\text{C}$ and $-40\text{ }^\circ\text{C}$) at $150\
 
 ---
 
+
 ## Cell Transistor Sizing Justification
 
-To optimize the balance between cell stability and write speed, a sizing sweep was performed:
+To optimize the balance between static noise margins, transient write speed, and cell area, two transistor sizing sweeps were performed :
 
-* **Cell Ratio ($CR = W_{\text{PD}}/W_{\text{ACC}}$):** Fixed at $1.26\ \mu\text{m} / 0.55\ \mu\text{m} = \mathbf{2.29}$
-* **Pull-Up Ratio ($PR = W_{\text{PU}}/W_{\text{ACC}}$):** Fixed at $0.55\ \mu\text{m} / 0.55\ \mu\text{m} = \mathbf{1.00}$
+- **Selected Cell Ratio ($CR$):** $CR = \dfrac{W_{\text{PD}}}{W_{\text{ACC}}} = \dfrac{1.26\ \mu\text{m}}{0.55\ \mu\text{m}} = \mathbf{2.29}$
+- **Selected Pull-Up Ratio ($PR$):** $PR = \dfrac{W_{\text{PU}}}{W_{\text{ACC}}} = \dfrac{0.55\ \mu\text{m}}{0.55\ \mu\text{m}} = \mathbf{1.00}$
 
-| CR | PR | Total $W$ ($\mu\text{m}$) | Hold SNM (mV) | Read SNM (mV) | Write SNM (mV) | $t_{w0}$ (ps) | $t_{w1}$ (ps) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.00 | 1.00 | 3.30 | 715.6 | 301.2 | 764.2 | 26.7 | 43.7 |
-| 1.50 | 1.00 | 3.85 | 707.8 | 375.0 | 740.1 | 29.7 | 51.0 |
-| **2.29** | **1.00** | **4.72** | **696.5** | **438.5** | **717.5** | **34.4** | **62.5** |
-| 3.00 | 1.00 | 5.50 | 684.0 | 475.4 | 698.7 | 38.6 | 73.2 |
-| 4.00 | 1.00 | 6.60 | 672.3 | 502.1 | 682.7 | 44.6 | 88.3 |
+---
 
-> **Selection:** $CR = 2.29, PR = 1.00$ provides optimal Read SNM ($> 430\text{ mV}$) while maintaining write delay $< 65\text{ ps}$.
+### 1. Cell Ratio ($CR$) Sweep ($PR = 1.00$, $W_{\text{PU}} = 0.55\ \mu\text{m}$ Fixed)
 
+| CR | PR | $W_{\text{PD}}$ ($\mu\text{m}$) | Total $W$ ($\mu\text{m}$) | Hold SNM (mV) | Read SNM (mV) | Write SNM (mV) | $t_{w0}$ (ps) | $t_{w1}$ (ps) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1.00 | 1.00 | 0.550 | 3.30 | 715.6 | 301.2 | 764.2 | 26.7 | 43.7 |
+| 1.50 | 1.00 | 0.825 | 3.85 | 707.8 | 375.0 | 740.1 | 29.7 | 51.0 |
+| **2.29** | **1.00** | **1.260** | **4.72** | **696.5** | **438.5** | **717.5** | **34.4** | **62.5** |
+| 3.00 | 1.00 | 1.650 | 5.50 | 684.0 | 475.4 | 698.7 | 38.6 | 73.2 |
+| 4.00 | 1.00 | 2.200 | 6.60 | 672.3 | 502.1 | 682.7 | 44.6 | 88.3 |
+
+- **Read Stability vs. Write Delay Trade-Off:** Increasing $CR$ strengthens the pull-down NMOS relative to the access transistor, suppressing the internal node voltage rise during a read and boosting Read SNM from $301.2\text{ mV}$ ($CR = 1.00$) to $438.5\text{ mV}$ ($CR = 2.29$).
+- **Diminishing Returns Above $CR = 2.29$:** Pushing $CR$ to $3.00\text{--}4.00$ increases total transistor width by $16.5\%\text{--}39.8\%$ and slows cell write delays ($t_{w0}, t_{w1}$) by up to $41\%$ while offering diminishing gains in Read SNM.
+
+---
+
+### 2. Pull-Up Ratio ($PR$) Sweep ($CR = 2.29$, $W_{\text{PD}} = 1.26\ \mu\text{m}$ Fixed)
+
+| CR | PR | $W_{\text{PU}}$ ($\mu\text{m}$) | Total $W$ ($\mu\text{m}$) | Hold SNM (mV) | Read SNM (mV) | Write SNM (mV) | $t_{w0}$ (ps) | $t_{w1}$ (ps) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2.29 | 0.76 | 0.420 | 4.46 | 693.9 | 430.7 | 711.2 | 31.9 | 61.5 |
+| **2.29** | **1.00** | **0.550** | **4.72** | **696.5** | **438.5** | **717.5** | **34.4** | **62.5** |
+| 2.29 | 1.50 | 0.825 | 5.27 | 693.8 | 450.4 | 721.2 | 40.3 | 67.0 |
+| 2.29 | 2.00 | 1.100 | 5.82 | 705.5 | 459.2 | 731.1 | 47.7 | 74.4 |
+| 2.29 | 2.50 | 1.375 | 6.37 | 711.7 | 466.7 | 737.8 | 57.6 | 84.5 |
+
+- **Contention Penalty on Write Speed:** Widening the PMOS pull-up ($PR: 0.76 \rightarrow 2.50$) increases restore current opposing the access NMOS during a Write-0 transition, slowing $t_{w0}$ by **$80.6\%$** ($31.9\text{ ps} \rightarrow 57.6\text{ ps}$) and expanding total transistor width by **$42.8\%$** ($4.46\ \mu\text{m} \rightarrow 6.37\ \mu\text{m}$).
+- **DC Write Margin Behavior in `TT`:** Because SKY130 PMOS hole mobility is $\sim 2.5\text{--}3\times$ lower than NMOS electron mobility, increasing $W_{\text{PU}}$ up to $1.375\ \mu\text{m}$ in the `TT` corner shifts the inverter switching threshold ($V_M$) closer to $V_{\text{DD}}/2$ without overpowering the $0.55\ \mu\text{m}$ access NMOS, slightly widening the static butterfly square while degrading transient write speed and skewed-corner (`SF`) write margin.
+
+---
+
+### Final Sizing Selection
+
+> **Selection:** **$CR = 2.29, PR = 1.00$** ($W_{\text{PD}} = 1.26\ \mu\text{m}$, $W_{\text{ACC}} = 0.55\ \mu\text{m}$, $W_{\text{PU}} = 0.55\ \mu\text{m}$) achieves strong Read SNM ($438.5\text{ mV}$ at `TT, 27 °C`; $\ge 331.8\text{ mV}$ across all PVT corners) while keeping cell-level write delays below $65\text{ ps}$ ($t_{w0} = 34.4\text{ ps}, t_{w1} = 62.5\text{ ps}$), avoiding minimum-width PMOS mismatch sensitivity at $0.42\ \mu\text{m}$ ($PR = 0.76$), and preventing the area and write-contention penalties of $PR \ge 1.50$.
 ---
 
 ## Discussion
